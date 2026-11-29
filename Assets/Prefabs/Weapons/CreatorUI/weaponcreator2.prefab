@@ -369,6 +369,7 @@ MonoBehaviour:
   weapon1image: {fileID: 8674967126780033507}
   weapon2image: {fileID: 8949992327095484715}
   weapon3image: {fileID: 7024319941602096568}
-  weapon1: {fileID: 5168258947828066605, guid: 4caf83d4605af354b9888b2bfe65dfe0, type: 3}
+  weapon1: {fileID: 5168258947828066605, guid: 23b9912f49090094abf104bdadc09760, type: 3}
   weapon2: {fileID: 1595700963011431970, guid: dee059233909c514bb731eef8b8b3eb3, type: 3}
-  weapon3: {fileID: 5168258947828066605, guid: 4caf83d4605af354b9888b2bfe65dfe0, type: 3}
+  weapon3: {fileID: 5168258947828066605, guid: 23b9912f49090094abf104bdadc09760, type: 3}
+  UseBulletTime: 0

@@ -8,11 +8,13 @@ public class HomingBullet : MonoBehaviour
     private void Start()
     {
         Destroy(this.gameObject, 10.0f);
+        transform.LookAt(PlayerMovement.Instance.transform.position);
     }
 
     void Update()
     {
-       transform.position += (PlayerMovement.Instance.transform.position - transform.position).normalized * (speed * Time.deltaTime);
+      // transform.position += (PlayerMovement.Instance.transform.position - transform.position).normalized * (speed * Time.deltaTime);
+      transform.position += transform.forward * (speed * Time.deltaTime);
     }
 
     private void OnTriggerEnter(Collider other)

@@ -29,7 +29,14 @@ public class HollowStateShoot : State
     {
         if (shotIntervalTimer <= 0.0f)
         {
-            Object.Instantiate(bulletPrefab, agent.gameObject.transform.position, Quaternion.identity);
+            if (Physics.Raycast(agent.transform.position, PlayerMovement.Instance.transform.position - agent.transform.position, out RaycastHit hit, Mathf.Infinity))
+            {
+                if(hit.transform.gameObject.CompareTag("Player"))
+                {
+                    Object.Instantiate(bulletPrefab, agent.gameObject.transform.position, Quaternion.identity);
+                }
+            }
+            
             shotCount++;
             if (shotCount < stats.shotCount)
             {
