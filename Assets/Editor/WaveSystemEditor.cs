@@ -11,6 +11,7 @@ public class WaveSystemEditor : Editor
 
         WaveSystem waveSystem = (WaveSystem)target;
 
+        // Adds a button to the WaveSystem script editor that adds a new room controller script
         if (GUILayout.Button("Add Room Controller"))
         {
             GameObject roomController = new GameObject("Room Controller");

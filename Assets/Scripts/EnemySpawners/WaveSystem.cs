@@ -39,11 +39,6 @@ public class WaveSystem : MonoBehaviour
 
     public void ActivateRoom()
     {
-        if (activeRoom != null)
-        {
-            activeRoom.DeactivateRoom();
-        }
-
         activeRoom = rooms[roomNumber];
         activeRoom.ActivateRoom();
         roomNumber++;

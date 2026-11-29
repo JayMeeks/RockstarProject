@@ -12,14 +12,11 @@ public class RoomController : MonoBehaviour
     [SerializeField] public int waveCount;
     //[SerializeField] private GameObject entryDoor;
 
-    private int waveNumber = 0;
     private int aliveEnemies = 0;
     private List<Transform> spawnPositions = new List<Transform>();
     private List<LocationMarker> spawnCounts = new List<LocationMarker>();
     private WaveSystem waveSystem;
 
-    public event Action OnRoomActivated;
-    public event Action OnRoomDeactivated;
     public event Action OnWavesFinished;
 
     private void OnValidate()
@@ -34,17 +31,6 @@ public class RoomController : MonoBehaviour
     {
         //entryDoor.SetActive(false);
         StartCoroutine(StartWaves());
-        OnRoomActivated?.Invoke();
-    }
-
-    public void DeactivateRoom()
-    {
-        OnRoomDeactivated?.Invoke();
-    }
-
-    public int GetWaveCount()
-    {
-        return waveCount;
     }
 
     public IEnumerator StartWaves()
