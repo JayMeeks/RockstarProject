@@ -21,7 +21,7 @@ public class LocationMarkerEditor : Editor
         {
             EditorGUILayout.PropertyField(waves.GetArrayElementAtIndex(i), new GUIContent($"Wave {i + 1}"),true);
         }
-    } 
 
-   
+        serializedObject.ApplyModifiedProperties();
+    } 
 }
