@@ -5,10 +5,16 @@ using UnityEngine;
 public class WaveSystem : MonoBehaviour
 {
     [SerializeField] private List<RoomController> rooms;
+    [SerializeField] protected EnemyPrefabs enemyPrefabs;
 
     private int waveNumber = 1;
     private int roomNumber = 0;
     private RoomController activeRoom;
+
+    private void OnValidate()
+    {
+        rooms = new List<RoomController>(GetComponentsInChildren<RoomController>());
+    }
 
     private void Start()
     {
@@ -19,7 +25,7 @@ public class WaveSystem : MonoBehaviour
     {
         foreach (RoomController room in rooms)
         {
-            room.OnWavesFinished += NextWave;
+            room.OnWavesFinished += ActivateRoom;
         }
     }
 
@@ -27,53 +33,36 @@ public class WaveSystem : MonoBehaviour
     {
         foreach (RoomController room in rooms)
         {
-            room.OnWavesFinished -= NextWave;
+            room.OnWavesFinished -= ActivateRoom;
         }
     }
 
-    public void NextWave()
+    public void ActivateRoom()
     {
-        if (activeRoom != null)
-        {  
-            if (waveNumber > activeRoom.GetWaveCount())
-            {
-                Debug.Log("Room finished");
-                ActivateRoom(rooms[roomNumber]);
-            }
-            else if (roomNumber <= rooms.Count)
-            {
-                activeRoom.NextWave();
-                waveNumber++;
-            }
-            else
-            {
-                Debug.Log("All Rooms Completed");
-            }
+        activeRoom = rooms[roomNumber];
+        activeRoom.ActivateRoom();
+        roomNumber++;
+    }
+
+    public GameObject GetGameObjectForEnemyType(int enemyType)
+    {
+        if (enemyType == 0)
+        {
+            return enemyPrefabs.shrikePrefab;
+        }
+        else if (enemyType == 1)
+        {
+            return enemyPrefabs.ripperPrefab;
         }
         else
         {
-            ActivateRoom(rooms[roomNumber]);
+            return null;
         }
-        
-    }
-
-    public void ActivateRoom(RoomController room)
-    {
-        if (activeRoom != null)
-        {
-            activeRoom.DeactivateRoom();
-        }
-
-        activeRoom = room;
-        activeRoom.ActivateRoom();
-        waveNumber = 1;
-        roomNumber++;
     }
 
     [ContextMenu("Start Waves")]
     public void StartFirstWave()
     {
-        ActivateRoom(rooms[roomNumber]);
-        NextWave();
+        ActivateRoom();
     }
 }
