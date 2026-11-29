@@ -26,13 +26,14 @@ public class PlayerHealthSystem : MonoBehaviour ,IDamageable
 
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-           
+            
         }
     }
 
     private void Start()
     {
-        SetCurrentHealth(GetMaxHealth());
+       // SetCurrentHealth(GetMaxHealth());
+       SetCurrentHealth(30);
     }
 
     private void OnDestroy()
