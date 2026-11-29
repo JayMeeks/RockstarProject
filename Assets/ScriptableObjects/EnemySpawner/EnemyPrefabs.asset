@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ff156fd8edaa8545b2856178c6a83f3, type: 3}
+  m_Name: EnemyPrefabs
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPrefabs
+  shrikePrefab: {fileID: 4649501511544929259, guid: 001c4d61317e0a4418494bc2691b621f, type: 3}
+  ripperPrefab: {fileID: 1892139258712490140, guid: 7900384580987c54caf40872c033f361, type: 3}

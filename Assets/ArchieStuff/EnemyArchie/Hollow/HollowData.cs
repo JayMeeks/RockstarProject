@@ -6,12 +6,12 @@ public class HollowData : EnemyInfo
 {
     [SerializeField] private HollowStats _stats;
 
+    private RoomController _roomController;
+
     private void Start()
     {
         Initialize();
     }
-
-
 
     protected override void Initialize()
     {
@@ -30,6 +30,12 @@ public class HollowData : EnemyInfo
 
     protected override void OnDeath()
     {
+        if (_roomController != null) { _roomController.EnemyDead(); }
         Destroy(gameObject);
+    }
+
+    public void SetRoomController(RoomController roomController)
+    {
+        _roomController = roomController;
     }
 }
