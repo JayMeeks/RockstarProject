@@ -4,6 +4,8 @@ using UnityEngine;
 public class RipperData : EnemyInfo
 {
     [SerializeField] private RipperStats _stats;
+
+    private RoomController _roomController;
    
     private void Start()
     {
@@ -28,6 +30,12 @@ public class RipperData : EnemyInfo
 
     protected override void OnDeath()
     {
+        if (_roomController != null) { _roomController.EnemyDead(); }
         Destroy(gameObject);
+    }
+
+    public void SetRoomController(RoomController roomController)
+    {
+        _roomController = roomController;
     }
 }

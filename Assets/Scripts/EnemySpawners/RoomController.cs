@@ -84,9 +84,16 @@ public class RoomController : MonoBehaviour
 
         GameObject newEnemy = Instantiate(enemyPrefab, spawnPosition, marker.transform.rotation);
 
-        EnemyBase enemyScript = newEnemy.GetComponent<EnemyBase>();
-
-        enemyScript.SetSpawner(this);
+        if (enemyType == 0)
+        {
+            HollowData hollowData = newEnemy.GetComponent<HollowData>();
+            hollowData.SetRoomController(this);
+        }
+        else if (enemyType == 1)
+        {
+            RipperData ripperData = newEnemy.GetComponent<RipperData>();
+            ripperData.SetRoomController(this);
+        }
 
         aliveEnemies++;
     }

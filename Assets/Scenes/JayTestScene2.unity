@@ -2397,6 +2397,7 @@ MonoBehaviour:
   weaponCreatorPrefab: {fileID: 8062401921789400028, guid: bd47e0bdbb7a70c4b9eb121361031dc1, type: 3}
   EquippedWeapon: {fileID: 0}
   weaponHolder: {fileID: 14293878}
+  unarmedWeapon: {fileID: 0}
 --- !u!114 &1682353482
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2446,12 +2447,23 @@ MonoBehaviour:
   accelerationMultiplier: 3
   slopeAccelerationMultiplier: 1
   groundDrag: 10
+  sprintToggled: 0
+  groundBraking: 45
   jumpForce: 1
   jumpCooldown: 0.25
   airControl: 0.5
   dashSpeed: 20
   dashDuration: 0.2
   dashCooldown: 1
+  slideMomentumRetention: 0.95
+  runSlideBoost: 1
+  minSlideStartSpeed: 4
+  slideStopSpeed: 2
+  slideDeceleration: 1.5
+  slideSteering: 100
+  cameraHolder: {fileID: 0}
+  slideCameraDrop: 0.7
+  slideCameraSpeed: 10
   playerHeight: 2
   groundLayer:
     serializedVersion: 2
