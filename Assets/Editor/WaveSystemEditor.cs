@@ -9,6 +9,8 @@ public class WaveSystemEditor : Editor
     {
         DrawDefaultInspector();
 
+        EditorGUILayout.Space(10);
+
         WaveSystem waveSystem = (WaveSystem)target;
 
         // Adds a button to the WaveSystem script editor that adds a new room controller script

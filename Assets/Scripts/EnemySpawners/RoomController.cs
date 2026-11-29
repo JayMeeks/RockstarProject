@@ -101,7 +101,7 @@ public class RoomController : MonoBehaviour
     private Vector3 GetRandomSpawnPoint(LocationMarker marker)
     {
         Vector3 centre = marker.transform.position;
-        float radius = marker.radius;
+        float radius = marker.spawnRadius;
 
         Vector2 randomPoint = UnityEngine.Random.insideUnitCircle * radius;
 

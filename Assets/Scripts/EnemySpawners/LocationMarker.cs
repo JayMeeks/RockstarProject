@@ -5,8 +5,8 @@ using UnityEngine;
 public class LocationMarker : MonoBehaviour
 {
     [SerializeField] private string locationName = "Spawn Location";
+    [SerializeField] public float spawnRadius = 1;
     [SerializeField] public List<NewWaveClass> waves;
-    [SerializeField] public float radius = 1;
 
     private RoomController roomController;
     public string LocationName => locationName;
@@ -30,7 +30,7 @@ public class LocationMarker : MonoBehaviour
             waves.RemoveAt(waves.Count - 1);
         }
 
-        transform.localScale = new Vector3(radius, 0.1f, radius);
+        transform.localScale = new Vector3(spawnRadius, 0.1f, spawnRadius);
     }
 
     private void Start()

@@ -179,9 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 428321c23ebafb04d9de56188047d03d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveSystem
-  rooms:
-  - {fileID: 1992661529}
-  - {fileID: 388398968}
   enemyPrefabs: {fileID: 11400000, guid: f2727e69b8d4179468fb2210adaa5047, type: 2}
 --- !u!4 &36238237
 Transform:
@@ -719,7 +716,7 @@ MonoBehaviour:
     ripperCount: 0
   - shrikeCount: 3
     ripperCount: 0
-  - shrikeCount: 3
+  - shrikeCount: 0
     ripperCount: 0
   radius: 3
 --- !u!1 &465036496

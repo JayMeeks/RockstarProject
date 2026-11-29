@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class WaveSystem : MonoBehaviour
 {
-    [SerializeField] private List<RoomController> rooms;
+    private List<RoomController> rooms;
     [SerializeField] protected EnemyPrefabs enemyPrefabs;
 
     private int waveNumber = 1;
