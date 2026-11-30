@@ -6,8 +6,8 @@ using UnityEngine.UI;
 
 public class WeaponCreator2 : MonoBehaviour
 {
-    [SerializeField] private RawImage weapon1image,weapon2image,weapon3image;
-    [SerializeField] private BaseWeapon weapon1, weapon2, weapon3;
+    [SerializeField] private RawImage weapon1image, weapon2image;
+    [SerializeField] private BaseWeapon weapon1, weapon2;
 
     private float angle;
     
@@ -62,31 +62,25 @@ public class WeaponCreator2 : MonoBehaviour
 
         //Get angle between mouse and center of screen to determine screen region
         angle = ((Mathf.Atan2(mouseDelta.y, mouseDelta.x) * Mathf.Rad2Deg));
+
         
         
         //This code kind of ugly, will be improved at later date. 
         //Functions well enough for prototype
-        if (angle is > 45f and < 135f)
+        if (angle is >= 0)
         {
            
             weapon1image.rectTransform.localScale = new Vector3(1.25f, 1.25f, 1f);
             weapon2image.rectTransform.localScale = new Vector3(1f, 1f, 1f);
-            weapon3image.rectTransform.localScale = new Vector3(1f, 1f, 1f);
+
         }
-        else if (angle is > -90f and < 45f)
+        else if (angle is <0)
         {
       
             weapon1image.rectTransform.localScale = new Vector3(1, 1, 1f);
             weapon2image.rectTransform.localScale = new Vector3(1.25f, 1.25f, 1f);
-            weapon3image.rectTransform.localScale = new Vector3(1f, 1f, 1f);
         }
-        else
-        {
-
-            weapon1image.rectTransform.localScale = new Vector3(1f, 1f, 1f);
-            weapon2image.rectTransform.localScale = new Vector3(1f, 1f, 1f);
-            weapon3image.rectTransform.localScale = new Vector3(1.25f, 1.25f, 1f);
-        }
+ 
 
     }
     
@@ -113,23 +107,19 @@ public class WeaponCreator2 : MonoBehaviour
         
         Destroy(PlayerWeaponSystem.Instance.GetEquippedWeapon().gameObject);
         //Again, kind of ugly. Can be improved later if needed
-        if (angle is > 45f and < 135f)
+        if (angle is >=0)
         {
            
           PlayerWeaponSystem.Instance.EquippedWeapon = Instantiate(weapon1, PlayerWeaponSystem.Instance.GetWeaponHolder(), false);
             
 
         }
-        else if (angle is > -90f and < 45f)
+        else if (angle is <0)
         {
             PlayerWeaponSystem.Instance.EquippedWeapon = Instantiate(weapon2, PlayerWeaponSystem.Instance.GetWeaponHolder(), false);
       
         }
-        else
-        {
-            PlayerWeaponSystem.Instance.EquippedWeapon = Instantiate(weapon3, PlayerWeaponSystem.Instance.GetWeaponHolder(), false);
-            
-        }
+   
         
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
