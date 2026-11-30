@@ -6,6 +6,7 @@ public class TestIntroManager : MonoBehaviour
 {
     [SerializeField] private GameObject gate;
     private Animator gateanim;
+    private bool hasAnimationPlayed = false;
    
     private void Awake()
     {
@@ -23,7 +24,12 @@ public class TestIntroManager : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             StartCoroutine(FadeOutFog());
-            gateanim.Play("GateOpen",0,0);
+            if (!hasAnimationPlayed)
+            {
+                gateanim.Play("GateOpen",0,0);
+                hasAnimationPlayed = true;
+            }
+           
         }
     }
 

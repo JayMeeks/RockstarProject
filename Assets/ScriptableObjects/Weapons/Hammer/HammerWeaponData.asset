@@ -18,5 +18,5 @@ MonoBehaviour:
   lightAttackHpCost: 25
   heavyAttackHpCost: 35
   specialAttackHpCost: 20
-  specialForceMultiplier: 1
-  slamForceMultiplier: 1
+  specialForceMultiplier: 12
+  slamForceMultiplier: 12

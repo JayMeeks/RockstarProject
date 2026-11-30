@@ -251,6 +251,7 @@ public class HammerWeapon : BaseWeapon
     //Adds a force to the player downwards 
     private void StartSlam()
     {
+       PlayerMovement.Instance.GetPlayerRigidBody().linearVelocity = new Vector3( PlayerMovement.Instance.GetPlayerRigidBody().linearVelocity.x,0, PlayerMovement.Instance.GetPlayerRigidBody().linearVelocity.z);
         PlayerMovement.Instance.ApplyImpulse(Vector3.down, weaponData.slamForceMultiplier);
     }
 

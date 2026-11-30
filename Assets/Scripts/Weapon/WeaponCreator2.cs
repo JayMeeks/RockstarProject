@@ -20,12 +20,14 @@ public class WeaponCreator2 : MonoBehaviour
 
     public void Awake()
     {
-        _playerInput = new PlayerInput();
-        _playerDefaultActions = _playerInput.PlayerDefault;
+      
     }
 
     public void OnEnable()
     {
+        _playerInput = new PlayerInput();
+        _playerDefaultActions = _playerInput.PlayerDefault;
+       
         _playerInput.Enable();
         _playerDefaultActions.Mouse1.started += CreateWeapon;
 

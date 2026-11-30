@@ -16,7 +16,7 @@ public class CoolBloodCircleScript : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && !coroutineRunning)
+        if (other.CompareTag("Player") && !coroutineRunning && menu == null)
         {
             menu = Instantiate(menuPrefab, transform.position, transform.rotation);
             StartCoroutine(GrowMenu(1.5f));
@@ -25,7 +25,7 @@ public class CoolBloodCircleScript : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player") && !coroutineRunning)
+        if (other.CompareTag("Player") && !coroutineRunning  && menu != null)
         {
             StartCoroutine(ShrinkMenu(1.5f));
         }

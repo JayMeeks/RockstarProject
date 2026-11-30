@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DaggerWeaponData
   maxDurability: 10
   playerHpGainOnHit: 20
-  playerHpGainMaxRange: 1
+  playerHpGainMaxRange: 2
   lightAttackHpCost: 5
   heavyAttackHpCost: 20
   specialAttackHpCost: 10
-  specialForceMultiplier: 1
+  specialForceMultiplier: 17

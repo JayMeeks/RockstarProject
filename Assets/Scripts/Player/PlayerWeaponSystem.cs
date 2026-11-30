@@ -45,9 +45,8 @@ public class PlayerWeaponSystem : MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             
-            //Create weapon creator menu. This should maybe be somewhere else?
-            weaponCreator = Instantiate(weaponCreatorPrefab);
-            weaponCreator.SetActive(false);
+            CreateWeaponCreatorUI();
+         
             
             //Set default weapon to unarmed
             EquipUnarmedWeapon();
@@ -114,7 +113,17 @@ public class PlayerWeaponSystem : MonoBehaviour
     {
         this.hasWeapon = hasWeapon;
     }
-    
+
+    public void CreateWeaponCreatorUI()
+    {
+        //Create weapon creator menu. This should maybe be somewhere else?
+        if (weaponCreator)
+        {
+            Destroy(weaponCreator);
+        }
+        weaponCreator = Instantiate(weaponCreatorPrefab);
+        weaponCreator.SetActive(false);
+    }
 
 
     public void SetWeaponEnabled(bool enabled)

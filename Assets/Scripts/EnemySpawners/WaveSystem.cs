@@ -15,19 +15,26 @@ public class WaveSystem : MonoBehaviour
     {
         rooms = new List<RoomController>(GetComponentsInChildren<RoomController>());
     }
+   
+    private void OnEnable()
+    {
+      if(rooms == null)
+      {
+          rooms = new List<RoomController>(GetComponentsInChildren<RoomController>());
+      }
+        
+        foreach (RoomController room in rooms)
+        {
+            room.OnWavesFinished += ActivateRoom;
+        }
+    }
 
     private void Start()
     {
         StartFirstWave();
     }
 
-    private void OnEnable()
-    {
-        foreach (RoomController room in rooms)
-        {
-            room.OnWavesFinished += ActivateRoom;
-        }
-    }
+
 
     private void OnDisable()
     {

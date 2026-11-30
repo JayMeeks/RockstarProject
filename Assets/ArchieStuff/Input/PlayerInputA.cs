@@ -151,6 +151,16 @@ public partial class @PlayerInputA: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Reset"",
+                    ""type"": ""Button"",
+                    ""id"": ""b59f6e3d-d11a-4f91-93b6-13cbaed345c5"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -263,6 +273,17 @@ public partial class @PlayerInputA: IInputActionCollection2, IDisposable
                     ""action"": ""WeaponSpecial"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ad3eaeda-723f-4f47-91ed-be96ca4325b5"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";KBM"",
+                    ""action"": ""Reset"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -294,6 +315,7 @@ public partial class @PlayerInputA: IInputActionCollection2, IDisposable
         m_PlayerDefault_Look = m_PlayerDefault.FindAction("Look", throwIfNotFound: true);
         m_PlayerDefault_CreateWeapon = m_PlayerDefault.FindAction("CreateWeapon", throwIfNotFound: true);
         m_PlayerDefault_WeaponSpecial = m_PlayerDefault.FindAction("WeaponSpecial", throwIfNotFound: true);
+        m_PlayerDefault_Reset = m_PlayerDefault.FindAction("Reset", throwIfNotFound: true);
     }
 
     ~@PlayerInputA()
@@ -380,6 +402,7 @@ public partial class @PlayerInputA: IInputActionCollection2, IDisposable
     private readonly InputAction m_PlayerDefault_Look;
     private readonly InputAction m_PlayerDefault_CreateWeapon;
     private readonly InputAction m_PlayerDefault_WeaponSpecial;
+    private readonly InputAction m_PlayerDefault_Reset;
     /// <summary>
     /// Provides access to input actions defined in input action map "PlayerDefault".
     /// </summary>
@@ -415,6 +438,10 @@ public partial class @PlayerInputA: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "PlayerDefault/WeaponSpecial".
         /// </summary>
         public InputAction @WeaponSpecial => m_Wrapper.m_PlayerDefault_WeaponSpecial;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerDefault/Reset".
+        /// </summary>
+        public InputAction @Reset => m_Wrapper.m_PlayerDefault_Reset;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -459,6 +486,9 @@ public partial class @PlayerInputA: IInputActionCollection2, IDisposable
             @WeaponSpecial.started += instance.OnWeaponSpecial;
             @WeaponSpecial.performed += instance.OnWeaponSpecial;
             @WeaponSpecial.canceled += instance.OnWeaponSpecial;
+            @Reset.started += instance.OnReset;
+            @Reset.performed += instance.OnReset;
+            @Reset.canceled += instance.OnReset;
         }
 
         /// <summary>
@@ -488,6 +518,9 @@ public partial class @PlayerInputA: IInputActionCollection2, IDisposable
             @WeaponSpecial.started -= instance.OnWeaponSpecial;
             @WeaponSpecial.performed -= instance.OnWeaponSpecial;
             @WeaponSpecial.canceled -= instance.OnWeaponSpecial;
+            @Reset.started -= instance.OnReset;
+            @Reset.performed -= instance.OnReset;
+            @Reset.canceled -= instance.OnReset;
         }
 
         /// <summary>
@@ -583,5 +616,12 @@ public partial class @PlayerInputA: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnWeaponSpecial(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Reset" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnReset(InputAction.CallbackContext context);
     }
 }

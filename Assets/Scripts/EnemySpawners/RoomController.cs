@@ -18,8 +18,17 @@ public class RoomController : MonoBehaviour
     private WaveSystem waveSystem;
 
     public event Action OnWavesFinished;
-
+    
     private void OnValidate()
+    {
+        spawnPositions = new List<Transform>(GetComponentsInChildren<Transform>());
+        spawnPositions.Remove(transform);
+        waveSystem = GetComponentInParent<WaveSystem>();
+        spawnCounts = new List<LocationMarker>(GetComponentsInChildren<LocationMarker>());
+    }
+
+
+    private void OnEnable()
     {
         spawnPositions = new List<Transform>(GetComponentsInChildren<Transform>());
         spawnPositions.Remove(transform);
@@ -105,7 +114,7 @@ public class RoomController : MonoBehaviour
 
         Vector2 randomPoint = UnityEngine.Random.insideUnitCircle * radius;
 
-        Vector3 randomSpawnPosition = centre + new Vector3(randomPoint.x, marker.transform.position.y, randomPoint.y);
+        Vector3 randomSpawnPosition = centre + new Vector3(randomPoint.x, 0, randomPoint.y);
 
         return randomSpawnPosition;
     }

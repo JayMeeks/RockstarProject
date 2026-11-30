@@ -85,7 +85,7 @@ public abstract class EnemyInfo : MonoBehaviour, IDamageable, IStatusEffectable,
 
     public void CreateBloodPool(int bloodPoolValue)
     {
-        var blood = Instantiate(Resources.Load<GameObject>("Prefabs/BloodPool"),transform.position,Quaternion.identity);
+        var blood = Instantiate(Resources.Load<GameObject>("Prefabs/BloodPool"),new Vector3(transform.position.x,transform.position.y - 0.5f, transform.position.z),Quaternion.identity);
         var bloodPool = blood.GetComponent<BloodPool>();
         bloodPool.SetBloodValue(bloodPoolValue);
     }
