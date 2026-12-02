@@ -31,7 +31,7 @@ public class HammerLightAttackBehaviour : MonoBehaviour
             if (hits[i].gameObject.CompareTag("EnemyCriticalHurtbox") || hits[i].gameObject.CompareTag("EnemyStandardHurtbox"))
             {
                 GameObject owningEnemy = hits[i].gameObject.transform.root.gameObject;
-                if (alreadyHitEnemies.Contains(owningEnemy)){return;}
+                if (alreadyHitEnemies.Contains(owningEnemy)){continue;}
               
                 var enemyInfo = hits[i].gameObject.GetComponentInParent<EnemyInfo>();
                 enemyInfo.TakeDamage(data.attackDamage);

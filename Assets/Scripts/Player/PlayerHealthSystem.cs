@@ -33,7 +33,7 @@ public class PlayerHealthSystem : MonoBehaviour ,IDamageable
     private void Start()
     {
         SetCurrentHealth(GetMaxHealth());
-      // SetCurrentHealth(30);
+       // SetCurrentHealth(45);
     }
 
     private void OnDestroy()

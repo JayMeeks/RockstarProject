@@ -29,9 +29,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Seed: 22.004404
-    - _Size: 0.31296217
-    - _bigNumber: 283666660
+    - _Seed: 24.257345
+    - _Size: 0.4449414
+    - _bigNumber: 1.3100595e+9
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
