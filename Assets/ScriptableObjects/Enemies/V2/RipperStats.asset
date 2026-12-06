@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209de6eb476e5e1449b9d0182da02fa1, type: 3}
   m_Name: RipperStats
   m_EditorClassIdentifier: Assembly-CSharp::RipperStats
-  maxHealth: 50
+  maxHealth: 80
   moveSpeed: 3.5
   healthOnKill: 10
   attackStartRange: 1

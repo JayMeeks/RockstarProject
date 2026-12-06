@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HammerWeaponData
   m_EditorClassIdentifier: Assembly-CSharp::HammerWeaponData
   maxDurability: 10
-  playerHpGainOnHit: 50
+  playerHpGainOnHit: 35
   playerHpGainMaxRange: 5
   lightAttackHpCost: 25
   heavyAttackHpCost: 35

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23834a716cb2f7f4a9525afa45830b24, type: 3}
   m_Name: HammerLightAttackData
   m_EditorClassIdentifier: Assembly-CSharp::HammerLightAttackData
-  attackDamage: 20
+  attackDamage: 30
   AttackSize: {x: 1, y: 1, z: 2}
   ForceMultiplier: 8
-  DebugView: 1
+  DebugView: 0
   DebugCube: {fileID: 581326706171161653, guid: defb88fba60b72e4d8c0f2d7638c2c64, type: 3}
   DebugCubeLifespan: 2

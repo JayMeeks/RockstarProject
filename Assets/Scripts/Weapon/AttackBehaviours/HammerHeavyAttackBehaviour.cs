@@ -25,7 +25,7 @@ public class HammerHeavyAttackBehaviour : MonoBehaviour
 
    public void StartAttack(bool enhanced)
    {
-      activeData = isEnhanced ? enhancedData : standardData;
+      activeData = enhanced ? enhancedData : standardData;
       StartCoroutine(MoveWave());
       Collider[] results = new Collider[16];
       
