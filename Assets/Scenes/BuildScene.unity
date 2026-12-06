@@ -494,7 +494,6 @@ GameObject:
   - component: {fileID: 19053188}
   - component: {fileID: 19053187}
   - component: {fileID: 19053186}
-  - component: {fileID: 19053192}
   m_Layer: 0
   m_Name: Plane
   m_TagString: Untagged
@@ -630,18 +629,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!114 &19053192
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 19053185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af016b05f4f01d543ab9b616bf25a147, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SaveSetup
 --- !u!64 &19715155
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -24462,6 +24449,7 @@ GameObject:
   - component: {fileID: 1682353479}
   - component: {fileID: 1682353489}
   - component: {fileID: 1682353490}
+  - component: {fileID: 1682353491}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -24703,7 +24691,7 @@ Transform:
   m_GameObject: {fileID: 1682353478}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -6.652, y: -4.931, z: 50.559}
+  m_LocalPosition: {x: -6.652, y: -4.13, z: 50.559}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -24751,6 +24739,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5079ad10847b324390bff324035868a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &1682353491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682353478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af016b05f4f01d543ab9b616bf25a147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveSetup
 --- !u!64 &1686821588
 MeshCollider:
   m_ObjectHideFlags: 0
