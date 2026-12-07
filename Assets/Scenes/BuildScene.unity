@@ -24571,7 +24571,8 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  maxSlopeAngle: 45
+  maxSlopeAngle: 90
+  slopeClimbForce: 35
   orientation: {fileID: 409603468}
   state: 0
   wallRiding: 0

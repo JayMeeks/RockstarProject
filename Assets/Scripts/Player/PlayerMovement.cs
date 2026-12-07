@@ -74,6 +74,7 @@ public class PlayerMovement : MonoBehaviour
     public float maxSlopeAngle;
     private RaycastHit slopeInfo;
     private bool leavingSlope;
+    public float slopeClimbForce = 35f;
 
     [Header("References")]
     public Transform orientation;
@@ -168,7 +169,7 @@ public class PlayerMovement : MonoBehaviour
         isGrounded = Physics.Raycast(
             transform.position,
             Vector3.down,
-            playerHeight * 0.5f + 0.2f,
+            playerHeight * 0.5f + 0.3f,
             groundLayer
         );
 
@@ -181,6 +182,8 @@ public class PlayerMovement : MonoBehaviour
         }
         else if (!wasGrounded && isGrounded)
         {
+            leavingSlope = false;
+
             if (isSliding)
             {
                 Vector3 landingVelocity = GetHorizontalVelocity();
@@ -244,6 +247,15 @@ public class PlayerMovement : MonoBehaviour
                 : 0f;
 
         UpdateSlideCamera();
+
+
+
+        if (Time.frameCount % 60 == 0)
+        {
+            Debug.Log("Grounded: " + isGrounded +
+                      "// On Slope: " + IsOnSlope());
+        }
+
     }
 
     private void FixedUpdate()
@@ -622,13 +634,7 @@ public class PlayerMovement : MonoBehaviour
                 ForceMode.Force
             );
 
-            if (body.linearVelocity.y > 0f)
-            {
-                body.AddForce(
-                    Vector3.down * 80f,
-                    ForceMode.Force
-                );
-            }
+
         }
         else if (isGrounded)
         {
